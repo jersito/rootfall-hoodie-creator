@@ -327,6 +327,8 @@ const slug = h => h.toLowerCase().replace(/ /g, "_");
 const extras = l => (l.back ? 1 : 0) + l.arms;
 const price = () => SIZES.find(s => s[0] === size)[1] + EXTRA_AREA * extras(look);
 const armsName = l => ["None", "Left arm", "Both arms"][l.arms];
+const iconName = n => n ? iconOf(n).name : "none";
+const columnIcon = l => l.icon || l.back;
 
 function tinted(img, colour, w, h) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -340,15 +342,16 @@ async function sleeveStrip(l, colour, w) {
   const h = Math.round(w * SLEEVE[1] / SLEEVE[0]), [, id] = patternOf(l.pattern);
   if (id !== "column") return tinted(await load(`art/sleeve_${id}.png`), colour, w, h);
   const c = document.createElement("canvas"); c.width = w; c.height = h;
-  const s = Math.round(w * 0.62 * BAND), icon = tinted(await load(`art/icon_${iconOf(l.icon).id}.png`), colour, s, s);
+  if (!columnIcon(l)) return c;
+  const s = Math.round(w * 0.62 * BAND), icon = tinted(await load(`art/icon_${iconOf(columnIcon(l)).id}.png`), colour, s, s);
   for (let i = 0; i < 10; i++) c.getContext("2d").drawImage(icon, (w - s) / 2, h * (1 - 2 * BAND) / 2 + h * BAND * ((i % 5) + 0.5) / 5 + (i > 4 ? h * BAND : 0) - s / 2);
   return c;
 }
 
 function code(l) { return `${l.icon}-${l.fg}` + (l.back ? `-b${l.back}` : "") + (l.arms ? `-s${l.pattern}${l.arms === 2 ? "B" : "L"}` : ""); }
 function design() {
-  return { icon: iconOf(look.icon).name, icon_colour: dye(look.fg).name, banner_colour: bannerOf(look.bg), hoodie: hoodieOf(look),
-    back_icon: look.back ? iconOf(look.back).name : "none", sleeves: armsName(look), sleeve_design: look.arms ? patternOf(look.pattern)[2] : "none",
+  return { icon: iconName(look.icon), icon_colour: dye(look.fg).name, banner_colour: bannerOf(look.bg), hoodie: hoodieOf(look),
+    back_icon: iconName(look.back), sleeves: armsName(look), sleeve_design: look.arms ? patternOf(look.pattern)[2] : "none",
     extra_areas: extras(look), size, code: code(look) };
 }
 
@@ -373,12 +376,13 @@ function picked(k, v) {
   A.kinds.add(k);
   if (k === "view") return track("view", { value: v });
   A.picks++; if (A.step !== "buy") A.step = k;
-  const name = k === "size" ? v : k === "icon" ? iconOf(v).name : k === "back" ? (v ? iconOf(v).name : "none")
+  const name = k === "size" ? v : k === "icon" || k === "back" ? iconName(Number(v))
     : k === "arms" ? armsName(look) : k === "pattern" ? patternOf(v)[2] : k === "bg" ? bannerOf(v) : dye(v).name;
   track("pick", { what: WHAT[k], value: name, n: A.picks, extra_areas: extras(look), price: price(), ...(k === "bg" ? { hoodie: hoodieOf(look) } : {}) });
 }
 
 async function render() {
+  if (!columnIcon(look) && look.pattern === 1) look.pattern = 2;
   const hoodie = hoodieOf(look), side = view === "back" ? "back" : "front", photo = $("photo");
   const src = side === "back" ? `hoodies/back/${slug(hoodie)}.jpg` : `hoodies/${slug(hoodie)}.jpg`;
   if (!photo.src.endsWith(src)) { photo.src = src; await new Promise(r => photo.onload = r); }
@@ -411,11 +415,12 @@ async function render() {
   if (view === "sleeve") { const [x0, y0, x1, y1] = AREA.sleeves.front.left_sleeve.box; const cx = (x0 + x1) / 2 * k, cy = (y0 + y1) / 2 * k; z.style.transformOrigin = `${cx}px ${cy}px`; z.style.transform = `translate(${W / 2 - cx}px, ${W / 2 - cy}px) scale(2.3)`; }
   else z.style.transform = "none";
   for (const el of document.querySelectorAll("[data-k]")) el.classList.toggle("on", String(pick(el.dataset.k)) === el.dataset.v);
-  $("iconName").textContent = iconOf(look.icon).name;
+  $("iconName").textContent = look.icon ? iconOf(look.icon).name : "No front icon";
   $("backName").textContent = look.back ? iconOf(look.back).name : "No back icon";
   $("fgName").textContent = dye(look.fg).name;
-  $("patternName").textContent = patternOf(look.pattern)[2] + (look.pattern === 1 ? ", made from your front icon" : "") + (look.arms === 1 ? ", on the left arm" : ", on both arms");
+  $("patternName").textContent = patternOf(look.pattern)[2] + (look.pattern === 1 ? `, made from your ${look.icon ? "front" : "back"} icon` : "") + (look.arms === 1 ? ", on the left arm" : ", on both arms");
   $("sleevePick").style.display = look.arms ? "" : "none";
+  $("patterns").firstChild.style.display = columnIcon(look) ? "" : "none";
   $("bgName").textContent = hoodie;
   $("price").textContent = "$" + price().toFixed(2);
   $("backCost").textContent = `+$${EXTRA_AREA.toFixed(2)}`;
@@ -476,6 +481,7 @@ function set(k, v, quiet) {
   else look[k] = Number(v);
   if (view !== was) resetPan();
   if (!quiet) picked(k, v);
+  $("note").textContent = "";
   render();
 }
 function button(parent, k, v, cls, title) {
@@ -489,6 +495,7 @@ function iconTile(parent, k, i) {
 
 async function main() {
   [D, AREA] = await Promise.all([fetch("banner.json").then(r => r.json()), fetch("hoodies/area.json").then(r => r.json())]);
+  button($("icons"), "icon", 0, "tile none", "No front icon").textContent = "None";
   for (const i of D.icons) iconTile($("icons"), "icon", i);
   button($("backs"), "back", 0, "tile none", "No back icon").textContent = "None";
   for (const i of D.icons) iconTile($("backs"), "back", i);
@@ -505,9 +512,10 @@ async function main() {
   }
   for (const [s] of SIZES) button($("sizes"), "size", s, "size", s).textContent = s;
   $("buy").onclick = () => {
+    if (!look.icon && !extras(look)) { $("note").textContent = "Pick a front icon, back icon or sleeve design first."; return; }
     track("buy_click", { ...design(), price: price(), checkout: !!CHECKOUT });
     A.step = "buy";
-    const p = { "Icon": iconOf(look.icon).name, "Icon colour": dye(look.fg).name, "Hoodie colour": hoodieOf(look),
+    const p = { "Icon": look.icon ? iconOf(look.icon).name : "None", "Icon colour": dye(look.fg).name, "Hoodie colour": hoodieOf(look),
       "Back icon": look.back ? iconOf(look.back).name : "None", "Sleeves": armsName(look), "Sleeve design": look.arms ? patternOf(look.pattern)[2] : "None", "Code": code(look) };
     const props = btoa(JSON.stringify(p)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     if (!CHECKOUT) { $("note").textContent = `Preview only. Checkout is not connected yet (design code ${code(look)}).`; return; }
