@@ -3,22 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rootfall Icon Hoodie</title>
+<title>Rootfall Shop: clan hoodies and merch</title>
+<meta name="description" content="Design your Rootfall clan hoodie with the icons and colours from the game, plus Rootfall pet hoodies, stickers, totes and keychains.">
+<meta property="og:title" content="Rootfall Shop: make your clan hoodie">
+<meta property="og:image" content="img/hero_2.webp">
 <style>
-  :root { --bg: #f6efe2; --card: #fffaf1; --ink: #3b2f25; --muted: #8a7764; --edge: #e2d4bd; --accent: #4f8f7e; }
+  :root { --bg: #f6efe2; --card: #fffaf1; --ink: #3b2f25; --muted: #8a7764; --edge: #e2d4bd; --accent: #4f8f7e; --deep: #2f5d50; --nav: 64px; }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 8px); }
   body { margin: 0; font-family: "Trebuchet MS", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
-  header { padding: 18px 24px 4px; }
-  h1 { margin: 0; font-size: clamp(22px, 2.2vw, 34px); }
-  header p { margin: 4px 0 0; color: var(--muted); }
-  main { display: grid; grid-template-columns: minmax(300px, calc(100vh - 120px)) minmax(320px, 560px); justify-content: center; gap: 20px; padding: 16px 24px 32px; }
-  header { text-align: center; }
-  .stage { position: relative; background: var(--card); border: 2px solid var(--edge); border-radius: 18px; overflow: hidden; align-self: start; position: sticky; top: 12px; width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 14px; font-weight: bold; font-size: 17px; text-decoration: none; border: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+  .btn.main { background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--deep); }
+  .btn.main:hover { background: #458473; }
+  .btn.ghost { background: var(--card); border-color: var(--edge); color: var(--ink); }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .mark { width: 30px; height: 30px; background: var(--accent); -webkit-mask: url(art/icon_shoot.png) center / contain no-repeat; mask: url(art/icon_shoot.png) center / contain no-repeat; flex: none; }
+
+  .top { position: sticky; top: 0; z-index: 20; background: #f6efe2ee; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 2px solid var(--edge); }
+  .top .wrap { height: var(--nav); display: flex; align-items: center; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 21px; text-decoration: none; }
+  .brand small { color: var(--muted); font-weight: normal; font-size: 15px; }
+  .links { display: flex; gap: 4px; margin-left: auto; }
+  .links a { padding: 8px 12px; border-radius: 10px; text-decoration: none; font-weight: bold; color: var(--muted); }
+  .links a:hover { color: var(--ink); background: var(--card); }
+  .top .btn { padding: 10px 18px; font-size: 15px; box-shadow: none; }
+
+  .hero { position: relative; overflow: hidden; background: url(img/game_forest.jpg) center 40% / cover; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #f6efe2 0%, #f6efe2f2 34%, #f6efe299 60%, #f6efe200 100%); }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(#f6efe200, var(--bg)); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 24px; min-height: min(640px, calc(100vh - var(--nav))); padding-top: 40px; padding-bottom: 56px; }
+  .eyebrow { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: bold; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(38px, 5.2vw, 76px); line-height: 1.02; margin: 16px 0 14px; letter-spacing: -.01em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; margin: 0 0 26px; max-width: 34em; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .facts { display: flex; gap: 26px; margin-top: 30px; flex-wrap: wrap; }
+  .facts b { display: block; font-size: 28px; color: var(--deep); }
+  .facts span { color: var(--muted); font-size: 14px; }
+  .fan { position: relative; aspect-ratio: 1.25; }
+  .fan img { position: absolute; width: 56%; filter: drop-shadow(0 18px 24px #3b2f2533); transition: transform .4s; }
+  .fan img:nth-child(1) { left: 0; top: 12%; transform: rotate(-9deg); }
+  .fan img:nth-child(3) { right: 0; top: 12%; transform: rotate(9deg); }
+  .fan img:nth-child(2) { left: 22%; top: 0; z-index: 1; width: 58%; }
+  .fan:hover img:nth-child(1) { transform: rotate(-12deg) translateX(-10px); }
+  .fan:hover img:nth-child(3) { transform: rotate(12deg) translateX(10px); }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 auto; }
+  .step { background: var(--card); border: 2px solid var(--edge); border-radius: 18px; padding: 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .step i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-weight: bold; display: grid; place-items: center; }
+  .step b { display: block; margin-bottom: 4px; }
+  .step span { color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+  section.block { padding: 64px 0 8px; }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 26px; padding: 0 16px; }
+  .head h2 { font-size: clamp(28px, 3vw, 42px); margin: 10px 0 8px; }
+  .head p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+
+  #create { padding-top: 56px; }
+  .creator { display: grid; grid-template-columns: minmax(300px, calc(100vh - var(--nav) - 40px)) minmax(320px, 560px); justify-content: center; gap: 20px; padding: 0 24px 32px; }
+  .stage { position: relative; background: var(--card); border: 2px solid var(--edge); border-radius: 18px; overflow: hidden; align-self: start; position: sticky; top: calc(var(--nav) + 12px); width: 100%; }
   .stage img { display: block; width: 100%; }
   .stage canvas { position: absolute; pointer-events: none; }
   .panel { background: var(--card); border: 2px solid var(--edge); border-radius: 18px; padding: 16px; }
-  h2 { font-size: 15px; margin: 14px 0 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  h2:first-child { margin-top: 0; }
+  .panel h2 { font-size: 15px; margin: 14px 0 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .panel h2:first-child { margin-top: 0; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
   button.tile { width: 100%; aspect-ratio: 1; border: 2px solid var(--edge); border-radius: 12px; background: #fff; cursor: pointer; padding: 4px; }
@@ -26,10 +76,10 @@
   .sw { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--edge); cursor: pointer; }
   .on { box-shadow: 0 0 0 3px var(--accent) !important; border-color: var(--accent) !important; }
   #sizes { display: grid; grid-template-columns: repeat(6, 1fr); }
-  .size { min-width: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--edge); background: #fff; font-weight: bold; cursor: pointer; }
+  .size { min-width: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--edge); background: #fff; font-weight: bold; cursor: pointer; color: var(--ink); }
   .buy { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .price { font-size: 26px; font-weight: bold; }
-  .cta { flex: 1; padding: 16px; font-size: 18px; font-weight: bold; color: #fff; background: var(--accent); border: 0; border-radius: 14px; cursor: pointer; }
+  .cta { flex: 1; padding: 16px; font-size: 18px; font-weight: bold; color: #fff; background: var(--accent); border: 0; border-radius: 14px; cursor: pointer; box-shadow: 0 4px 0 var(--deep); }
   .label { color: var(--muted); font-size: 13px; margin-top: 6px; min-height: 18px; }
   .views { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; z-index: 3; }
   .views button { padding: 6px 12px; border-radius: 999px; border: 2px solid var(--edge); background: #fffd; font-weight: bold; cursor: pointer; color: var(--ink); }
@@ -43,15 +93,122 @@
   .patterns button.tile { aspect-ratio: 1 / 2.2; }
   .none { font-size: 12px; font-weight: bold; color: var(--muted); }
   .extra { color: var(--muted); font-size: 13px; font-weight: normal; text-transform: none; letter-spacing: 0; }
-  @media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 10px; } .stage { top: 0; z-index: 2; width: min(100%, 36vh); justify-self: center; } }
+
+  .shelf { margin-bottom: 34px; }
+  .shelf h3 { font-size: 20px; margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card { display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--edge); border-radius: 18px; overflow: hidden; text-decoration: none; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; }
+  .card div { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .card b { font-size: 16px; line-height: 1.3; }
+  .card span { color: var(--muted); font-size: 14px; margin-top: auto; }
+  .card span strong { color: var(--ink); font-size: 16px; }
+  .card.make { background: var(--deep); color: #fff; border-color: var(--deep); }
+  .card.make img { background: transparent; object-fit: contain; padding: 14px 14px 0; }
+  .card.make span { color: #d9efe8; }
+
+  .game { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .game ul { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px; }
+  .game li { display: flex; gap: 12px; align-items: center; font-size: 17px; }
+  .game li i { flex: none; width: 34px; height: 34px; background: var(--accent); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  .game h2 { font-size: clamp(28px, 3vw, 42px); margin: 10px 0 10px; }
+  .game p { font-size: 17px; line-height: 1.55; margin: 0 0 18px; }
+  .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .shots img { width: 100%; display: block; border-radius: 14px; border: 2px solid var(--edge); aspect-ratio: 16 / 10; object-fit: cover; }
+  .shots img:nth-child(1) { grid-column: span 6; }
+  .shots img:not(:first-child) { grid-column: span 2; }
+  .play { background: #335fd6; box-shadow: 0 4px 0 #22419a; }
+  .play:hover { background: #2c55c4; }
+
+  .help { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .box { background: var(--card); border: 2px solid var(--edge); border-radius: 18px; padding: 20px; }
+  .box h3 { margin: 0 0 12px; font-size: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 9px 6px; text-align: center; border-bottom: 1px solid var(--edge); }
+  th:first-child, td:first-child { text-align: left; color: var(--muted); font-weight: bold; }
+  thead th { color: var(--ink); }
+  .box .note { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 12px 0 0; }
+  details { border-bottom: 1px solid var(--edge); }
+  details:last-child { border-bottom: 0; }
+  summary { cursor: pointer; padding: 13px 0; font-weight: bold; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0 0 14px; line-height: 1.5; color: #5a4a3c; }
+
+  footer { margin-top: 64px; background: var(--deep); color: #e7f1ec; }
+  footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; padding-top: 40px; padding-bottom: 28px; }
+  footer .brand { color: #fff; }
+  footer .mark { background: #bfe3d7; }
+  footer p { color: #bcd3cb; line-height: 1.5; margin: 10px 0 0; font-size: 14px; }
+  footer h4 { margin: 4px 0 10px; color: #fff; }
+  footer a { display: block; color: #d3e6df; text-decoration: none; padding: 4px 0; }
+  footer a:hover { color: #fff; }
+  .legal { border-top: 1px solid #ffffff22; padding: 14px 24px 22px; text-align: center; color: #a9c3ba; font-size: 13px; }
+
+  @media (max-width: 1100px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) {
+    .links { display: none; }
+    .top .btn { margin-left: auto; }
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; min-height: 0; padding-top: 26px; gap: 8px; }
+    .hero::before { background: linear-gradient(180deg, #f6efe2f5 0%, #f6efe2e6 52%, #f6efe270 100%); }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .ctas, .facts { justify-content: center; }
+    .fan { max-width: 560px; width: 100%; margin: 0 auto; }
+    .game, .help { grid-template-columns: 1fr; }
+    footer .wrap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .creator { grid-template-columns: 1fr; padding: 0 10px 24px; }
+    .stage { top: var(--nav); z-index: 2; width: min(100%, 36vh); justify-self: center; }
+    .wrap { padding: 0 14px; }
+    .brand small { display: none; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card b { font-size: 14px; }
+    .steps { grid-template-columns: 1fr; }
+    .facts { gap: 18px; }
+    .facts b { font-size: 22px; }
+    section.block { padding-top: 48px; }
+    .shots img:not(:first-child) { grid-column: span 3; }
+    .shots img:nth-child(n+6) { display: none; }
+  }
+  @media (max-width: 420px) { .ctas .btn { flex: 1; padding: 14px 12px; } footer .wrap { grid-template-columns: 1fr; } }
+  @media (min-width: 1800px) { :root { --nav: 72px; } .wrap { max-width: 1480px; } .hero .wrap { min-height: 760px; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Make your Rootfall icon hoodie</h1>
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="mark"></span>Rootfall <small>Shop</small></a>
+  <div class="links"><a href="#create">Clan hoodie</a><a href="#shop">Shop</a><a href="#game">The game</a><a href="#help">Sizing and FAQ</a></div>
+  <a class="btn main" href="#create" data-go="nav">Design yours</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Clan hoodie creator</span>
+    <h1>Wear your <em>clan banner</em></h1>
+    <p class="lead">The same icons and colours as the clan banners in Rootfall, printed on a cozy heavy hoodie. Pick your colours and icon, add a back icon or sleeve designs, and see it live before you buy.</p>
+    <div class="ctas"><a class="btn main" href="#create" data-go="hero">Design your hoodie</a><a class="btn ghost" href="#shop" data-go="hero_shop">Shop all merch</a></div>
+    <div class="facts"><div><b id="nIcons">36</b><span>icons from the game</span></div><div><b id="nColours">25</b><span>hoodie colours</span></div><div><b>$44.99</b><span>starting price</span></div></div>
+  </div>
+  <a class="fan" href="#create" data-go="hero_art" aria-label="Design your hoodie"><img src="img/hero_1.webp" alt="Light pink hoodie with a Platafairy icon"><img src="img/hero_2.webp" alt="Royal blue hoodie with a gold crown icon"><img src="img/hero_3.webp" alt="Green hoodie with a fox icon"></a>
+</div></header>
+
+<div class="wrap"><div class="steps">
+  <div class="step"><i>1</i><div><b>Pick a hoodie colour</b><span>Your hoodie is the banner, in 25 colours.</span></div></div>
+  <div class="step"><i>2</i><div><b>Choose your icon</b><span>36 clan icons straight from the game, in any banner colour.</span></div></div>
+  <div class="step"><i>3</i><div><b>Make it yours</b><span>Add a back icon or sleeve designs for $7.99 each.</span></div></div>
+  <div class="step"><i>4</i><div><b>Printed for you</b><span>Made to order and shipped to your door in the US.</span></div></div>
+</div></div>
+
+<section id="create">
+<div class="head">
+  <span class="eyebrow">Hoodie creator</span>
+  <h2>Make your Rootfall clan hoodie</h2>
   <p>Your hoodie is the banner. Pick its colour and your front icon, then add a back icon or sleeve designs if you like.</p>
-</header>
-<main>
+</div>
+<div class="creator">
   <div class="stage" id="stage"><div class="views" id="views"></div><div id="pan"><div class="zoom" id="zoom"><img id="photo" alt="Hoodie" draggable="false"><canvas id="print"></canvas></div></div><button id="reset" hidden>Reset zoom</button></div>
   <div class="panel">
     <h2>Hoodie colour</h2><div class="row" id="bgs"></div><div class="label" id="bgName"></div>
@@ -64,7 +221,80 @@
     <div class="buy"><div class="price" id="price"></div><button class="cta" id="buy">Buy hoodie</button></div>
     <div class="label" id="note"></div>
   </div>
-</main>
+</div>
+</section>
+
+<section class="block" id="shop">
+<div class="head">
+  <span class="eyebrow">Shop</span>
+  <h2>More Rootfall merch</h2>
+  <p>Ready-made hoodies, stickers and more with the pets and icons from the game. Every piece is printed to order.</p>
+</div>
+<div class="wrap" id="shelves"></div>
+</section>
+
+<section class="block" id="game"><div class="wrap game">
+  <div>
+    <span class="eyebrow">The game</span>
+    <h2>Rootfall: Build and Survive</h2>
+    <p>Wash ashore on a cozy wild island, make friends with its creatures and build the home of your dreams. Team up with your clan, fly your banner and take on the island's guardians together.</p>
+    <ul>
+      <li><i style="--m: url(art/icon_paw.png)"></i>Tame cute creatures and keep them as pets</li>
+      <li><i style="--m: url(art/icon_pine.png)"></i>Build your own house and decorate it room by room</li>
+      <li><i style="--m: url(art/icon_seed.png)"></i>Grow crops, go fishing and cook warm meals</li>
+      <li><i style="--m: url(art/icon_shield.png)"></i>Make a clan and play with friends</li>
+    </ul>
+    <a class="btn main play" href="https://www.roblox.com/games/110712870367080" target="_blank" rel="noopener" data-go="play">Play free on Roblox</a>
+  </div>
+  <div class="shots">
+    <img src="img/game_hero.jpg" alt="A pink house with pets in the garden" loading="lazy">
+    <img src="img/game_build.jpg" alt="A log cabin with a campfire" loading="lazy">
+    <img src="img/game_pets.jpg" alt="Fighting a big boar with a pet fox" loading="lazy">
+    <img src="img/game_castle.jpg" alt="A stone castle base" loading="lazy">
+    <img src="img/game_boss.jpg" alt="Thornback, a guardian of the island" loading="lazy">
+    <img src="img/game_forest.jpg" alt="The forest with a pet fox" loading="lazy">
+  </div>
+</div></section>
+
+<section class="block" id="help">
+<div class="head">
+  <span class="eyebrow">Help</span>
+  <h2>Sizing, shipping and FAQ</h2>
+</div>
+<div class="wrap help">
+  <div class="box">
+    <h3>Hoodie size chart</h3>
+    <table>
+      <thead><tr><th>Size</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr></thead>
+      <tbody>
+        <tr><td>Width (in)</td><td>20</td><td>22</td><td>24</td><td>26</td><td>28</td><td>30</td></tr>
+        <tr><td>Length (in)</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td></tr>
+        <tr><td>Price</td><td>$44.99</td><td>$44.99</td><td>$44.99</td><td>$44.99</td><td>$49.99</td><td>$49.99</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Gildan 18500 heavy blend unisex hoodie, 50% cotton and 50% polyester. Width is measured flat across the chest, length from the top of the shoulder to the hem. It fits relaxed, so go one size down for a closer fit. A back icon and each sleeve design add $7.99.</p>
+  </div>
+  <div class="box">
+    <details open><summary>Where do you ship?</summary><p>To the United States for now. Shipping options and the cost show at checkout before you pay.</p></details>
+    <details><summary>How long does it take?</summary><p>Every piece is printed to order just for you, so please allow a few extra days before it ships. You get an email with tracking as soon as it is on its way.</p></details>
+    <details><summary>Will the hoodie look like the preview?</summary><p>The preview uses photos of the real hoodie colours and places your icon where it gets printed. Screens show colours a little differently, so the real shade can be a touch lighter or darker.</p></details>
+    <details><summary>Something wrong with my order?</summary><p>If it arrives damaged or misprinted, <a href="https://rkht61-aa.myshopify.com/pages/contact" target="_blank" rel="noopener">contact us</a> and we will make it right. See the <a href="https://rkht61-aa.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">refund policy</a> for returns.</p></details>
+    <details><summary>Do I get anything in the game?</summary><p>No, the merch is just merch. Everything in the game stays the same whether you buy something or not.</p></details>
+    <details><summary>Who makes this?</summary><p>Cappy Devs, the small team behind Rootfall. Every icon and pet on the merch comes from the game.</p></details>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#"><span class="mark"></span>Rootfall Shop</a><p>Clan hoodies and merch for Rootfall: Build and Survive, a cozy Roblox game by Cappy Devs.</p></div>
+    <div><h4>Shop</h4><a href="#create">Clan hoodie creator</a><a href="#shop">All merch</a><a href="#help">Size chart</a></div>
+    <div><h4>Help</h4><a href="https://rkht61-aa.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping</a><a href="https://rkht61-aa.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Returns</a><a href="https://rkht61-aa.myshopify.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy</a><a href="https://rkht61-aa.myshopify.com/pages/contact" target="_blank" rel="noopener">Contact us</a></div>
+    <div><h4>Play</h4><a href="https://www.roblox.com/games/110712870367080" target="_blank" rel="noopener" data-go="play_footer">Rootfall on Roblox</a></div>
+  </div>
+  <div class="legal">Rootfall is a game on Roblox. This shop is run by Cappy Devs and is not made or endorsed by Roblox.</div>
+</footer>
+
 <script>
 const SIZES = [["S", 44.99], ["M", 44.99], ["L", 44.99], ["XL", 44.99], ["2XL", 49.99], ["3XL", 49.99]];
 const EXTRA_AREA = 7.99;
@@ -288,6 +518,32 @@ async function main() {
   pageView();
 }
 main();
+const SHELVES = [["Ready-made icon hoodies", p => /Icon Hoodie/.test(p.title)], ["Rootfall pals", p => !/Icon Hoodie/.test(p.title)]];
+function shopCard(parent, p) {
+  const a = document.createElement("a"); a.className = "card"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+  const img = new Image(); img.loading = "lazy"; img.alt = p.title; img.src = p.image + (p.image.includes("?") ? "&" : "?") + "width=600";
+  const t = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+  b.textContent = p.title; s.innerHTML = `${p.range ? "from " : ""}<strong>$${p.from.toFixed(2)}</strong>`;
+  t.append(b, s); a.append(img, t); parent.appendChild(a);
+  a.onclick = () => track("shop_click", { product: p.title, price: p.from });
+}
+async function shop() {
+  const items = await fetch("shop.json").then(r => r.json()), root = $("shelves");
+  SHELVES.forEach(([title, keep], n) => {
+    const list = items.filter(keep); if (!list.length) return;
+    const shelf = document.createElement("div"), h = document.createElement("h3"), grid = document.createElement("div");
+    shelf.className = "shelf"; h.textContent = title; grid.className = "grid"; shelf.append(h, grid); root.appendChild(shelf);
+    if (!n) {
+      const a = document.createElement("a"); a.className = "card make"; a.href = "#create";
+      a.innerHTML = `<img src="img/hero_2.webp" alt="Make your own hoodie"><div><b>Make your own clan hoodie</b><span>36 icons, 25 colours, from <strong style="color:#fff">$44.99</strong></span></div>`;
+      a.onclick = () => track("go", { to: "create", from: "shop_card" }); grid.appendChild(a);
+    }
+    for (const p of list) shopCard(grid, p);
+  });
+}
+for (const a of document.querySelectorAll("[data-go]")) a.addEventListener("click", () => track("go", { to: a.getAttribute("href").replace(/^#/, "").slice(0, 40), from: a.dataset.go }));
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { track("creator_seen"); o.disconnect(); } }, { threshold: 0.3 }).observe($("stage"));
+shop();
 </script>
 </body>
 </html>

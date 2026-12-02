@@ -1,0 +1,90 @@
+[
+ {
+  "title": "Burrbun Icon Hoodie",
+  "type": "Hoodie",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-burrbun-icon-hoodie",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/5399754470416720668_4096_gpu.jpg?v=1796231328",
+  "from": 44.99,
+  "range": true
+ },
+ {
+  "title": "Platafairy Icon Hoodie",
+  "type": "Hoodie",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-platafairy-icon-hoodie",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/12014109021579486320_4096_gpu.jpg?v=1796231281",
+  "from": 44.99,
+  "range": true
+ },
+ {
+  "title": "Shrimpdog Icon Hoodie",
+  "type": "Hoodie",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-shrimpdog-icon-hoodie",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/9403749513513083546_4096_gpu.jpg?v=1796228228",
+  "from": 44.99,
+  "range": true
+ },
+ {
+  "title": "Evil Platafairy Icon Hoodie",
+  "type": "Hoodie",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-evil-platafairy-icon-hoodie",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/16352134728219363873_4096_gpu.jpg?v=1796228183",
+  "from": 44.99,
+  "range": true
+ },
+ {
+  "title": "Platafairy Hoodie",
+  "type": "Hoodie",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-platafairy-hoodie",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/10119440218321043836_4096.jpg?v=1796164409",
+  "from": 44.99,
+  "range": true
+ },
+ {
+  "title": "Sprout Bear Tote Bag",
+  "type": "Bags",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-sprout-bear-tote-bag",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/18214950057796884075_2048.jpg?v=1796164367",
+  "from": 19.99,
+  "range": false
+ },
+ {
+  "title": "Sprout Bear Keychain",
+  "type": "Accessories",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-sprout-bear-keychain",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/1812466118887325392_2048.jpg?v=1796160844",
+  "from": 6.99,
+  "range": false
+ },
+ {
+  "title": "Forest Pals Sticker Sheet",
+  "type": "Sticker Sheet",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-forest-pals-sticker-sheet",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/14216763742018404781_2048.jpg?v=1793589365",
+  "from": 9.99,
+  "range": false
+ },
+ {
+  "title": "Tide Pool Pals Sticker Sheet",
+  "type": "Sticker Sheet",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-tide-pool-pals-sticker-sheet",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/982991971217725773_2048.jpg?v=1793589370",
+  "from": 9.99,
+  "range": false
+ },
+ {
+  "title": "Forest Pals Hoodie",
+  "type": "Hoodie",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-forest-pals-hoodie",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/7388096688496716110_4096.jpg?v=1793590751",
+  "from": 44.99,
+  "range": true
+ },
+ {
+  "title": "Tide Pool Pals Hoodie",
+  "type": "Hoodie",
+  "url": "https://rkht61-aa.myshopify.com/products/rootfall-tide-pool-pals-hoodie",
+  "image": "https://cdn.shopify.com/s/files/1/0722/9924/9735/files/7532209914156748366_4096.jpg?v=1793590770",
+  "from": 44.99,
+  "range": true
+ }
+]
