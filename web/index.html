@@ -6,7 +6,7 @@
 <title>Rootfall Shop: clan hoodies and merch</title>
 <meta name="description" content="Design your Rootfall clan hoodie with the icons and colours from the game, plus Rootfall pet hoodies, stickers, totes and keychains.">
 <meta property="og:title" content="Rootfall Shop: make your clan hoodie">
-<meta property="og:image" content="img/hero_2.webp">
+<meta property="og:image" content="img/hero_2.webp?v=2">
 <style>
   :root { --bg: #f6efe2; --card: #fffaf1; --ink: #3b2f25; --muted: #8a7764; --edge: #e2d4bd; --accent: #4f8f7e; --deep: #2f5d50; --nav: 64px; }
   * { box-sizing: border-box; }
@@ -194,7 +194,7 @@
     <div class="ctas"><a class="btn main" href="#create" data-go="hero">Design your hoodie</a><a class="btn ghost" href="#shop" data-go="hero_shop">Shop all merch</a></div>
     <div class="facts"><div><b id="nIcons">36</b><span>icons from the game</span></div><div><b id="nColours">25</b><span>hoodie colours</span></div><div><b>$44.99</b><span>starting price</span></div></div>
   </div>
-  <a class="fan" href="#create" data-go="hero_art" aria-label="Design your hoodie"><img src="img/hero_1.webp" alt="Light pink hoodie with a Platafairy icon"><img src="img/hero_2.webp" alt="Royal blue hoodie with the gold Rootfall root shoot"><img src="img/hero_3.webp" alt="Green hoodie with a fox icon"></a>
+  <a class="fan" href="#create" data-go="hero_art" aria-label="Design your hoodie"><img src="img/hero_1.webp" alt="Light pink hoodie with a Platafairy icon"><img src="img/hero_2.webp?v=2" alt="Royal blue hoodie with the gold Rootfall root shoot"><img src="img/hero_3.webp" alt="Green hoodie with a fox icon"></a>
 </div></header>
 
 <div class="wrap"><div class="steps">
@@ -537,7 +537,7 @@ async function shop() {
     shelf.className = "shelf"; h.textContent = title; grid.className = "grid"; shelf.append(h, grid); root.appendChild(shelf);
     if (!n) {
       const a = document.createElement("a"); a.className = "card make"; a.href = "#create";
-      a.innerHTML = `<img src="img/hero_2.webp" alt="Make your own hoodie"><div><b>Make your own clan hoodie</b><span>36 icons, 25 colours, from <strong style="color:#fff">$44.99</strong></span></div>`;
+      a.innerHTML = `<img src="img/hero_2.webp?v=2" alt="Make your own hoodie"><div><b>Make your own clan hoodie</b><span>36 icons, 25 colours, from <strong style="color:#fff">$44.99</strong></span></div>`;
       a.onclick = () => track("go", { to: "create", from: "shop_card" }); grid.appendChild(a);
     }
     for (const p of list) shopCard(grid, p);
