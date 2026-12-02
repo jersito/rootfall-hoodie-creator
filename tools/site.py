@@ -11,7 +11,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 OUT = WEB / "img"
 STORE = "https://rkht61-aa.myshopify.com"
 INGAME = Path.home() / "Projects/rootfall-survival/marketing/detail_page_ingame"
-HERO = [("light_pink", "platafairy", "Wine"), ("royal", "crown", "Gold"), ("irish_green", "fox", "Cream")]
+HERO = [("light_pink", "platafairy", "Wine"), ("royal", "shoot", "Gold"), ("irish_green", "fox", "Cream")]
 
 
 def cut_out(photo):
