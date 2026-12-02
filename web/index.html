@@ -21,7 +21,7 @@
   .row { display: flex; flex-wrap: wrap; gap: 8px; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
   button.tile { width: 100%; aspect-ratio: 1; border: 2px solid var(--edge); border-radius: 12px; background: #fff; cursor: pointer; padding: 4px; }
-  button.tile canvas { width: 100%; height: 100%; }
+  button.tile canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
   .sw { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--edge); cursor: pointer; }
   .on { box-shadow: 0 0 0 3px var(--accent) !important; border-color: var(--accent) !important; }
   #sizes { display: grid; grid-template-columns: repeat(6, 1fr); }
@@ -32,6 +32,9 @@
   .label { color: var(--muted); font-size: 13px; margin-top: 6px; min-height: 18px; }
   .views { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; z-index: 3; }
   .views button { padding: 6px 12px; border-radius: 999px; border: 2px solid var(--edge); background: #fffd; font-weight: bold; cursor: pointer; color: var(--ink); }
+  .stage { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  #pan { transform-origin: 0 0; }
+  #reset { position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--edge); background: #fffd; font-weight: bold; cursor: pointer; color: var(--ink); }
   .zoom { position: relative; transform-origin: 50% 50%; transition: transform .25s; }
   .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .opts button { padding: 10px 8px; }
@@ -48,9 +51,9 @@
   <p>Your hoodie is the banner. Pick its colour and your front icon, then add a back icon or sleeve designs if you like.</p>
 </header>
 <main>
-  <div class="stage" id="stage"><div class="views" id="views"></div><div class="zoom" id="zoom"><img id="photo" alt="Hoodie"><canvas id="print"></canvas></div></div>
+  <div class="stage" id="stage"><div class="views" id="views"></div><div id="pan"><div class="zoom" id="zoom"><img id="photo" alt="Hoodie" draggable="false"><canvas id="print"></canvas></div></div><button id="reset" hidden>Reset zoom</button></div>
   <div class="panel">
-    <h2>Banner colour</h2><div class="row" id="bgs"></div><div class="label" id="bgName"></div>
+    <h2>Hoodie colour</h2><div class="row" id="bgs"></div><div class="label" id="bgName"></div>
     <h2>Front icon</h2><div class="icons" id="icons"></div><div class="label" id="iconName"></div>
     <h2>Icon colour</h2><div class="row" id="fgs"></div><div class="label" id="fgName"></div>
     <h2>Back icon <span class="extra" id="backCost"></span></h2><div class="icons" id="backs"></div><div class="label" id="backName"></div>
@@ -72,7 +75,7 @@ const HOODIE_FOR = {"Crimson": "Cherry Red", "Rose": "Azalea", "Orange": "Safety
 const PATTERNS = [[1, "column", "Icon column"], [2, "vine", "Root vine"], [3, "stars", "Starfall"], [4, "snow", "Snowflakes"],
   [5, "paws", "Paw trail"], [6, "night", "Moon and stars"], [7, "forest", "Forest"], [8, "hearts", "Hearts"]];
 const ARMS = [[0, "None"], [1, "One arm"], [2, "Both arms"]];
-const SLEEVE = [1181, 4423];
+const SLEEVE = [1181, 4423], BAND = 0.46;
 const CHECKOUT = window.CHECKOUT || null;
 const FILL = 0.85;
 const $ = id => document.getElementById(id);
@@ -101,8 +104,8 @@ async function sleeveStrip(l, colour, w) {
   const h = Math.round(w * SLEEVE[1] / SLEEVE[0]), [, id] = patternOf(l.pattern);
   if (id !== "column") return tinted(await load(`art/sleeve_${id}.png`), colour, w, h);
   const c = document.createElement("canvas"); c.width = w; c.height = h;
-  const icon = tinted(await load(`art/icon_${iconOf(l.icon).id}.png`), colour, Math.round(w * 0.62), Math.round(w * 0.62));
-  for (let i = 0; i < 5; i++) c.getContext("2d").drawImage(icon, (w - icon.width) / 2, h * (i + 0.5) / 5 - icon.height / 2);
+  const s = Math.round(w * 0.62 * BAND), icon = tinted(await load(`art/icon_${iconOf(l.icon).id}.png`), colour, s, s);
+  for (let i = 0; i < 10; i++) c.getContext("2d").drawImage(icon, (w - s) / 2, h * (1 - 2 * BAND) / 2 + h * BAND * ((i % 5) + 0.5) / 5 + (i > 4 ? h * BAND : 0) - s / 2);
   return c;
 }
 
@@ -143,7 +146,8 @@ async function render() {
   const hoodie = hoodieOf(look), side = view === "back" ? "back" : "front", photo = $("photo");
   const src = side === "back" ? `hoodies/back/${slug(hoodie)}.jpg` : `hoodies/${slug(hoodie)}.jpg`;
   if (!photo.src.endsWith(src)) { photo.src = src; await new Promise(r => photo.onload = r); }
-  const my = ++renders, W = photo.clientWidth, k = W / AREA.photo[0], dpr = Math.min(devicePixelRatio || 1, 2) * (view === "sleeve" ? 2.3 : 1);
+  let my = ++renders, W = photo.clientWidth, k = W / AREA.photo[0], dpr = Math.min(devicePixelRatio || 1, 2) * (view === "sleeve" ? 2.3 : 1) * P.s;
+  dpr = Math.min(dpr, 4096 / W);
   const c = document.createElement("canvas"); c.width = c.height = Math.round(W * dpr);
   const g = c.getContext("2d"); g.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
   const colour = rgb(dye(look.fg)), icon = side === "back" ? look.back : look.icon;
@@ -176,9 +180,7 @@ async function render() {
   $("fgName").textContent = dye(look.fg).name;
   $("patternName").textContent = patternOf(look.pattern)[2] + (look.pattern === 1 ? ", made from your front icon" : "") + (look.arms === 1 ? ", on the left arm" : ", on both arms");
   $("sleevePick").style.display = look.arms ? "" : "none";
-  $("bgName").textContent = `${dye(look.bg).name}, on ${/^[AEIOU]/.test(hoodie) ? "an" : "a"} ${hoodie} hoodie`;
-  for (const b of $("fgs").children) b.style.opacity = b.dataset.v === String(look.bg) ? 0.25 : 1;
-  for (const b of $("bgs").children) b.style.opacity = b.dataset.v === String(look.fg) ? 0.25 : 1;
+  $("bgName").textContent = hoodie;
   $("price").textContent = "$" + price().toFixed(2);
   $("backCost").textContent = `+$${EXTRA_AREA.toFixed(2)}`;
   $("sleeveCost").textContent = `+$${EXTRA_AREA.toFixed(2)} per arm`;
@@ -190,17 +192,53 @@ async function drawPattern(b) {
   if (c.dataset.key === key) return; c.dataset.key = key;
   c.width = 60; c.height = 132;
   const g = c.getContext("2d"); g.fillStyle = AREA.colours[hoodieOf(look)]; g.fillRect(0, 0, 60, 132);
-  g.drawImage(await sleeveStrip({ ...look, pattern: Number(b.dataset.v) }, rgb(dye(look.fg)), 72), 12, 4, 36, 124);
+  const strip = await sleeveStrip({ ...look, pattern: Number(b.dataset.v) }, rgb(dye(look.fg)), 240), sx = strip.width * (1 - BAND) / 2;
+  const sw = strip.width * BAND, sh = strip.height * BAND, dh = 124, dw = dh * sw / sh;
+  g.drawImage(strip, sx, strip.height * (1 - 2 * BAND) / 2, sw, sh, (60 - dw) / 2, 4, dw, dh);
+}
+
+const P = { s: 1, x: 0, y: 0 }, MAX_ZOOM = 5;
+function applyPan(redraw) {
+  const W = $("stage").clientWidth, H = $("pan").offsetHeight;
+  P.s = Math.min(MAX_ZOOM, Math.max(1, P.s));
+  P.x = Math.min(0, Math.max(W - W * P.s, P.x)); P.y = Math.min(0, Math.max(H - H * P.s, P.y));
+  $("pan").style.transform = `translate(${P.x}px, ${P.y}px) scale(${P.s})`;
+  $("reset").hidden = P.s === 1;
+  if (redraw) { clearTimeout(P.t); P.t = setTimeout(render, 200); }
+}
+function zoomAt(f, cx, cy) {
+  const s = Math.min(MAX_ZOOM, Math.max(1, P.s * f)), r = s / P.s;
+  P.x = cx - (cx - P.x) * r; P.y = cy - (cy - P.y) * r; P.s = s; applyPan(true);
+}
+function resetPan() { P.s = 1; P.x = P.y = 0; applyPan(true); }
+function panZoom() {
+  const st = $("stage"), pts = new Map(), local = e => { const b = st.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  let last = null;
+  st.addEventListener("wheel", e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), ...local(e)); }, { passive: false });
+  st.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; st.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); last = null; });
+  st.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = [...pts.values()]; pts.set(e.pointerId, local(e)); const now = [...pts.values()];
+    if (now.length === 1) { P.x += now[0][0] - prev[0][0]; P.y += now[0][1] - prev[0][1]; applyPan(); }
+    else {
+      const d = Math.hypot(now[0][0] - now[1][0], now[0][1] - now[1][1]), m = [(now[0][0] + now[1][0]) / 2, (now[0][1] + now[1][1]) / 2];
+      if (last) { P.x += m[0] - last.m[0]; P.y += m[1] - last.m[1]; zoomAt(d / last.d, ...m); }
+      last = { d, m };
+    }
+  });
+  const up = e => { pts.delete(e.pointerId); last = null; };
+  st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+  st.addEventListener("dblclick", e => { if (!e.target.closest("button")) P.s > 1 ? resetPan() : zoomAt(2.5, ...local(e)); });
+  $("reset").onclick = resetPan;
 }
 
 function pick(k) { return k === "size" ? size : k === "view" ? view : look[k]; }
 function set(k, v, quiet) {
+  const was = view;
   if (k === "size") size = v;
   else if (k === "view") view = v;
-  else { v = Number(v); if ((k === "bg" && v === look.fg) || (k === "fg" && v === look.bg)) [look.bg, look.fg] = [look.fg, look.bg]; else look[k] = v; }
-  if (k === "back") view = v ? "back" : "front";
-  if (k === "arms" || k === "pattern") view = look.arms ? "sleeve" : "front";
-  if (k === "icon") view = "front";
+  else look[k] = Number(v);
+  if (view !== was) resetPan();
   if (!quiet) picked(k, v);
   render();
 }
@@ -221,15 +259,17 @@ async function main() {
   for (const [n, , name] of PATTERNS) button($("patterns"), "pattern", n, "tile", name).appendChild(document.createElement("canvas"));
   for (const [n, name] of ARMS) button($("arms"), "arms", n, "size", name).textContent = name;
   for (const [v, name] of [["front", "Front"], ["back", "Back"], ["sleeve", "Sleeve"]]) button($("views"), "view", v, "", name).textContent = name;
+  const shown = new Set();
   for (const d of D.dyes) {
-    button($("bgs"), "bg", d.n, "sw", `${d.name} (${HOODIE_FOR[d.name]} hoodie)`).style.background = AREA.colours[HOODIE_FOR[d.name]];
+    if (!shown.has(HOODIE_FOR[d.name])) button($("bgs"), "bg", d.n, "sw", HOODIE_FOR[d.name]).style.background = AREA.colours[HOODIE_FOR[d.name]];
+    shown.add(HOODIE_FOR[d.name]);
     button($("fgs"), "fg", d.n, "sw", d.name).style.background = rgb(d);
   }
   for (const [s] of SIZES) button($("sizes"), "size", s, "size", s).textContent = s;
   $("buy").onclick = () => {
     track("buy_click", { ...design(), price: price(), checkout: !!CHECKOUT });
     A.step = "buy";
-    const p = { "Icon": iconOf(look.icon).name, "Icon colour": dye(look.fg).name, "Banner colour": dye(look.bg).name,
+    const p = { "Icon": iconOf(look.icon).name, "Icon colour": dye(look.fg).name, "Hoodie colour": hoodieOf(look),
       "Back icon": look.back ? iconOf(look.back).name : "None", "Sleeves": armsName(look), "Sleeve design": look.arms ? patternOf(look.pattern)[2] : "None", "Code": code(look) };
     const props = btoa(JSON.stringify(p)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     if (!CHECKOUT) { $("note").textContent = `Preview only. Checkout is not connected yet (design code ${code(look)}).`; return; }
@@ -237,6 +277,7 @@ async function main() {
     location.href = `${CHECKOUT.store}/cart/${CHECKOUT.variants[hoodieOf(look) + " / " + size]}:1${addon}?properties=${props}`;
   };
   window.addEventListener("resize", render);
+  panZoom();
   render();
   pageView();
 }

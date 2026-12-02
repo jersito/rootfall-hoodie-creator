@@ -24,6 +24,7 @@ DYES = {d["n"]: d for d in DATA["dyes"]}
 FRONT = (2919, 1944)
 BACK = (3033, 2528)
 SLEEVE = (1181, 4423)
+SLEEVE_BAND = 0.46
 FILL = 0.85
 PATTERNS = {1: ("column", "Icon column"), 2: ("vine", "Root vine"), 3: ("stars", "Starfall"), 4: ("snow", "Snowflakes"),
             5: ("paws", "Paw trail"), 6: ("night", "Moon and stars"), 7: ("forest", "Forest"), 8: ("hearts", "Hearts")}
@@ -101,6 +102,18 @@ def snowflake(side: int = 800) -> Image.Image:
 
 
 def sleeve_mask(pattern: int, icon: int | None = None) -> Image.Image:
+    """Two half-size copies down the middle of the strip: the print wraps round the arm, so motifs near the strip's
+    edges end up out of sight from the front (checked on Printify's own mockups)."""
+    W, H = SLEEVE
+    w, h = round(W * SLEEVE_BAND), round(H * SLEEVE_BAND)
+    small = sleeve_art(pattern, icon).resize((w, h), Image.LANCZOS)
+    sheet = Image.new("L", SLEEVE, 0)
+    for i in range(2):
+        sheet.paste(small, ((W - w) // 2, (H - 2 * h) // 2 + i * h))
+    return sheet
+
+
+def sleeve_art(pattern: int, icon: int | None = None) -> Image.Image:
     W, H = SLEEVE
     sheet = Image.new("L", SLEEVE, 0)
     I = lambda n: icon_mask(n)
