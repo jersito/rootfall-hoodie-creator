@@ -9,10 +9,11 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Trebuchet MS", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
   header { padding: 18px 24px 4px; }
-  h1 { margin: 0; font-size: 28px; }
+  h1 { margin: 0; font-size: clamp(22px, 2.2vw, 34px); }
   header p { margin: 4px 0 0; color: var(--muted); }
-  main { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 520px); gap: 20px; padding: 16px 24px 32px; }
-  .stage { position: relative; background: var(--card); border: 2px solid var(--edge); border-radius: 18px; overflow: hidden; align-self: start; position: sticky; top: 12px; }
+  main { display: grid; grid-template-columns: minmax(300px, calc(100vh - 120px)) minmax(320px, 560px); justify-content: center; gap: 20px; padding: 16px 24px 32px; }
+  header { text-align: center; }
+  .stage { position: relative; background: var(--card); border: 2px solid var(--edge); border-radius: 18px; overflow: hidden; align-self: start; position: sticky; top: 12px; width: 100%; }
   .stage img { display: block; width: 100%; }
   .stage canvas { position: absolute; pointer-events: none; }
   .panel { background: var(--card); border: 2px solid var(--edge); border-radius: 18px; padding: 16px; }
