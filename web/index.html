@@ -72,6 +72,7 @@ const HOODIE_FOR = {"Crimson": "Cherry Red", "Rose": "Azalea", "Orange": "Safety
   "Cream": "Sand", "Soot": "Dark Heather", "Coral": "Orange", "Peach": "Old Gold", "Lemon": "Gold", "Moss": "Military Green",
   "Mint": "Mint Green", "Sea Green": "Irish Green", "Slate": "Indigo Blue", "Lavender": "Orchid", "Magenta": "Heliconia",
   "Wine": "Garnet", "Tan": "Old Gold", "Ash Grey": "Sport Grey", "Pure White": "White", "Jet Black": "Black"};
+const EXTRA_HOODIES = { 101: ["Light Pink", "Azalea"], 102: ["Light Blue", "Carolina Blue"] };
 const PATTERNS = [[1, "column", "Icon column"], [2, "vine", "Root vine"], [3, "stars", "Starfall"], [4, "snow", "Snowflakes"],
   [5, "paws", "Paw trail"], [6, "night", "Moon and stars"], [7, "forest", "Forest"], [8, "hearts", "Hearts"]];
 const ARMS = [[0, "None"], [1, "One arm"], [2, "Both arms"]];
@@ -87,7 +88,8 @@ let D, AREA, look = { bg: 26, icon: 1, fg: 11, back: 0, arms: 0, pattern: 1 }, s
 const dye = n => D.dyes.find(d => d.n === n);
 const iconOf = n => D.icons.find(i => i.n === n);
 const patternOf = n => PATTERNS.find(p => p[0] === n);
-const hoodieOf = l => HOODIE_FOR[dye(l.bg).name];
+const bannerOf = n => EXTRA_HOODIES[n] ? EXTRA_HOODIES[n][0] : dye(n).name;
+const hoodieOf = l => EXTRA_HOODIES[l.bg] ? EXTRA_HOODIES[l.bg][0] : HOODIE_FOR[dye(l.bg).name];
 const slug = h => h.toLowerCase().replace(/ /g, "_");
 const extras = l => (l.back ? 1 : 0) + l.arms;
 const price = () => SIZES.find(s => s[0] === size)[1] + EXTRA_AREA * extras(look);
@@ -112,7 +114,7 @@ async function sleeveStrip(l, colour, w) {
 
 function code(l) { return `${l.icon}-${l.fg}` + (l.back ? `-b${l.back}` : "") + (l.arms ? `-s${l.pattern}${l.arms === 2 ? "B" : "L"}` : ""); }
 function design() {
-  return { icon: iconOf(look.icon).name, icon_colour: dye(look.fg).name, banner_colour: dye(look.bg).name, hoodie: hoodieOf(look),
+  return { icon: iconOf(look.icon).name, icon_colour: dye(look.fg).name, banner_colour: bannerOf(look.bg), hoodie: hoodieOf(look),
     back_icon: look.back ? iconOf(look.back).name : "none", sleeves: armsName(look), sleeve_design: look.arms ? patternOf(look.pattern)[2] : "none",
     extra_areas: extras(look), size, code: code(look) };
 }
@@ -139,7 +141,7 @@ function picked(k, v) {
   if (k === "view") return track("view", { value: v });
   A.picks++; if (A.step !== "buy") A.step = k;
   const name = k === "size" ? v : k === "icon" ? iconOf(v).name : k === "back" ? (v ? iconOf(v).name : "none")
-    : k === "arms" ? armsName(look) : k === "pattern" ? patternOf(v)[2] : dye(v).name;
+    : k === "arms" ? armsName(look) : k === "pattern" ? patternOf(v)[2] : k === "bg" ? bannerOf(v) : dye(v).name;
   track("pick", { what: WHAT[k], value: name, n: A.picks, extra_areas: extras(look), price: price(), ...(k === "bg" ? { hoodie: hoodieOf(look) } : {}) });
 }
 
@@ -264,6 +266,8 @@ async function main() {
   for (const d of D.dyes) {
     if (!shown.has(HOODIE_FOR[d.name])) button($("bgs"), "bg", d.n, "sw", HOODIE_FOR[d.name]).style.background = AREA.colours[HOODIE_FOR[d.name]];
     shown.add(HOODIE_FOR[d.name]);
+    for (const [n, [name, after]] of Object.entries(EXTRA_HOODIES))
+      if (after === HOODIE_FOR[d.name] && !shown.has(name)) { button($("bgs"), "bg", Number(n), "sw", name).style.background = AREA.colours[name]; shown.add(name); }
     button($("fgs"), "fg", d.n, "sw", d.name).style.background = rgb(d);
   }
   for (const [s] of SIZES) button($("sizes"), "size", s, "size", s).textContent = s;
