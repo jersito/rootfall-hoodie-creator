@@ -230,7 +230,7 @@
 <div class="head">
   <span class="eyebrow">Shop</span>
   <h2>More Rootfall merch</h2>
-  <p>Ready-made hoodies, stickers and more with the pets and icons from the game. Every piece is printed to order.</p>
+  <p>Hoodies, stickers and more with the pets and icons from the game. Every piece is printed to order.</p>
 </div>
 <div class="wrap" id="shelves"></div>
 </section>
@@ -520,7 +520,7 @@ async function main() {
   pageView();
 }
 main();
-const SHELVES = [["Ready-made icon hoodies", p => /Icon Hoodie/.test(p.title)], ["Rootfall pals", p => !/Icon Hoodie/.test(p.title)]];
+const SHELVES = [["Rootfall pals", p => !/Icon Hoodie/.test(p.title)]];
 function shopCard(parent, p) {
   const a = document.createElement("a"); a.className = "card"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
   const img = new Image(); img.loading = "lazy"; img.alt = p.title; img.src = p.image + (p.image.includes("?") ? "&" : "?") + "width=600";
