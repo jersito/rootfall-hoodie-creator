@@ -1,0 +1,496 @@
+{
+ "shapes": [
+  {
+   "n": 1,
+   "id": "swallow",
+   "name": "Swallowtail",
+   "asset": "113318765752480"
+  },
+  {
+   "n": 2,
+   "id": "point",
+   "name": "Shield Point",
+   "asset": "135174850838861"
+  }
+ ],
+ "icons": [
+  {
+   "n": 1,
+   "id": "shoot",
+   "name": "Root Shoot",
+   "asset": "109219396483308"
+  },
+  {
+   "n": 2,
+   "id": "paw",
+   "name": "Paw",
+   "asset": "91319206944435"
+  },
+  {
+   "n": 3,
+   "id": "mushroom",
+   "name": "Mushroom",
+   "asset": "135136284388269"
+  },
+  {
+   "n": 4,
+   "id": "seed",
+   "name": "Root Seed",
+   "asset": "121235342526965"
+  },
+  {
+   "n": 5,
+   "id": "flower",
+   "name": "Flower",
+   "asset": "112948607029712"
+  },
+  {
+   "n": 6,
+   "id": "moon",
+   "name": "Moon",
+   "asset": "131102292128615"
+  },
+  {
+   "n": 7,
+   "id": "sun",
+   "name": "Sun",
+   "asset": "83086985471046"
+  },
+  {
+   "n": 8,
+   "id": "star",
+   "name": "Star",
+   "asset": "116474978454188"
+  },
+  {
+   "n": 9,
+   "id": "pine",
+   "name": "Pine",
+   "asset": "128739936602225"
+  },
+  {
+   "n": 10,
+   "id": "fish",
+   "name": "Fish",
+   "asset": "125819997125547"
+  },
+  {
+   "n": 11,
+   "id": "antlers",
+   "name": "Antlers",
+   "asset": "121049062598190"
+  },
+  {
+   "n": 12,
+   "id": "feather",
+   "name": "Feather",
+   "asset": "78410524215488"
+  },
+  {
+   "n": 13,
+   "id": "shield",
+   "name": "Shield",
+   "asset": "106816625038541"
+  },
+  {
+   "n": 14,
+   "id": "crown",
+   "name": "Crown",
+   "asset": "86382922211272"
+  },
+  {
+   "n": 15,
+   "id": "flame",
+   "name": "Flame",
+   "asset": "137094606042251"
+  },
+  {
+   "n": 16,
+   "id": "heart",
+   "name": "Heart",
+   "asset": "80681178306090"
+  },
+  {
+   "n": 17,
+   "id": "boar",
+   "name": "Boar",
+   "asset": "104294911605033"
+  },
+  {
+   "n": 18,
+   "id": "fox",
+   "name": "Thistlefox",
+   "asset": "77411969121988"
+  },
+  {
+   "n": 19,
+   "id": "mole",
+   "name": "Mole",
+   "asset": "138192531337014"
+  },
+  {
+   "n": 20,
+   "id": "shrimp",
+   "name": "Shrimpdog",
+   "asset": "92474437926980"
+  },
+  {
+   "n": 21,
+   "id": "bear",
+   "name": "Barkbear",
+   "asset": "110120313542609"
+  },
+  {
+   "n": 22,
+   "id": "rootmother",
+   "name": "Rootmother",
+   "asset": "78795134850102"
+  },
+  {
+   "n": 23,
+   "id": "thornback",
+   "name": "Thornback",
+   "asset": "137877268820878"
+  },
+  {
+   "n": 24,
+   "id": "skull",
+   "name": "Skull",
+   "asset": "72072786344818"
+  },
+  {
+   "n": 25,
+   "id": "platafairy",
+   "name": "Platafairy",
+   "asset": "90404480263379"
+  },
+  {
+   "n": 26,
+   "id": "evilfairy",
+   "name": "Evil Platafairy",
+   "asset": "136690064961190"
+  },
+  {
+   "n": 27,
+   "id": "baby_tortoise",
+   "name": "Mossback Hatchling",
+   "asset": "118652825321558"
+  },
+  {
+   "n": 28,
+   "id": "baby_owl",
+   "name": "Hollowowl Owlet",
+   "asset": "87159106468292"
+  },
+  {
+   "n": 29,
+   "id": "baby_egg",
+   "name": "Baby Egg",
+   "asset": "73164506327925"
+  },
+  {
+   "n": 30,
+   "id": "turkinator",
+   "name": "Turkinator",
+   "asset": "71500188043430"
+  },
+  {
+   "n": 31,
+   "id": "turkey",
+   "name": "Turkey",
+   "asset": "80699756032249"
+  },
+  {
+   "n": 32,
+   "id": "burrbun",
+   "name": "Burrbun",
+   "asset": "105457807338211"
+  },
+  {
+   "n": 33,
+   "id": "fishing",
+   "name": "Fishing Rod",
+   "asset": "104839042508268"
+  },
+  {
+   "n": 34,
+   "id": "mudskip",
+   "name": "Feral Mudskip",
+   "asset": "126428044465464"
+  },
+  {
+   "n": 35,
+   "id": "mirewyrmling",
+   "name": "Mirewyrmling",
+   "asset": "135492849105734"
+  },
+  {
+   "n": 36,
+   "id": "mossneck",
+   "name": "Mossneck",
+   "asset": "122192860713793"
+  }
+ ],
+ "dyes": [
+  {
+   "n": 1,
+   "id": "crimson",
+   "name": "Crimson",
+   "rgb": [
+    179,
+    40,
+    46
+   ]
+  },
+  {
+   "n": 2,
+   "id": "rose",
+   "name": "Rose",
+   "rgb": [
+    232,
+    120,
+    154
+   ]
+  },
+  {
+   "n": 3,
+   "id": "orange",
+   "name": "Orange",
+   "rgb": [
+    224,
+    122,
+    31
+   ]
+  },
+  {
+   "n": 4,
+   "id": "gold",
+   "name": "Gold",
+   "rgb": [
+    230,
+    180,
+    34
+   ]
+  },
+  {
+   "n": 5,
+   "id": "leaf_green",
+   "name": "Leaf Green",
+   "rgb": [
+    95,
+    163,
+    58
+   ]
+  },
+  {
+   "n": 6,
+   "id": "teal",
+   "name": "Teal",
+   "rgb": [
+    30,
+    156,
+    147
+   ]
+  },
+  {
+   "n": 7,
+   "id": "sky_blue",
+   "name": "Sky Blue",
+   "rgb": [
+    90,
+    169,
+    224
+   ]
+  },
+  {
+   "n": 8,
+   "id": "deep_blue",
+   "name": "Deep Blue",
+   "rgb": [
+    43,
+    76,
+    155
+   ]
+  },
+  {
+   "n": 9,
+   "id": "plum",
+   "name": "Plum",
+   "rgb": [
+    111,
+    58,
+    143
+   ]
+  },
+  {
+   "n": 10,
+   "id": "bark_brown",
+   "name": "Bark Brown",
+   "rgb": [
+    110,
+    74,
+    46
+   ]
+  },
+  {
+   "n": 11,
+   "id": "cream",
+   "name": "Cream",
+   "rgb": [
+    239,
+    227,
+    196
+   ]
+  },
+  {
+   "n": 12,
+   "id": "soot",
+   "name": "Soot",
+   "rgb": [
+    66,
+    62,
+    64
+   ]
+  },
+  {
+   "n": 13,
+   "id": "coral",
+   "name": "Coral",
+   "rgb": [
+    240,
+    105,
+    79
+   ]
+  },
+  {
+   "n": 14,
+   "id": "peach",
+   "name": "Peach",
+   "rgb": [
+    242,
+    180,
+    140
+   ]
+  },
+  {
+   "n": 15,
+   "id": "lemon",
+   "name": "Lemon",
+   "rgb": [
+    243,
+    227,
+    107
+   ]
+  },
+  {
+   "n": 16,
+   "id": "moss",
+   "name": "Moss",
+   "rgb": [
+    91,
+    107,
+    46
+   ]
+  },
+  {
+   "n": 17,
+   "id": "mint",
+   "name": "Mint",
+   "rgb": [
+    165,
+    221,
+    176
+   ]
+  },
+  {
+   "n": 18,
+   "id": "sea_green",
+   "name": "Sea Green",
+   "rgb": [
+    47,
+    140,
+    99
+   ]
+  },
+  {
+   "n": 19,
+   "id": "slate",
+   "name": "Slate",
+   "rgb": [
+    76,
+    92,
+    116
+   ]
+  },
+  {
+   "n": 20,
+   "id": "lavender",
+   "name": "Lavender",
+   "rgb": [
+    183,
+    154,
+    217
+   ]
+  },
+  {
+   "n": 21,
+   "id": "magenta",
+   "name": "Magenta",
+   "rgb": [
+    182,
+    47,
+    134
+   ]
+  },
+  {
+   "n": 22,
+   "id": "wine",
+   "name": "Wine",
+   "rgb": [
+    107,
+    31,
+    51
+   ]
+  },
+  {
+   "n": 23,
+   "id": "tan",
+   "name": "Tan",
+   "rgb": [
+    185,
+    143,
+    94
+   ]
+  },
+  {
+   "n": 24,
+   "id": "ash_grey",
+   "name": "Ash Grey",
+   "rgb": [
+    154,
+    154,
+    152
+   ]
+  },
+  {
+   "n": 25,
+   "id": "pure_white",
+   "name": "Pure White",
+   "rgb": [
+    250,
+    250,
+    246
+   ]
+  },
+  {
+   "n": 26,
+   "id": "jet_black",
+   "name": "Jet Black",
+   "rgb": [
+    20,
+    20,
+    23
+   ]
+  }
+ ]
+}

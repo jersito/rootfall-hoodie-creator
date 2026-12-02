@@ -1,0 +1,36 @@
+{
+ "colours": [
+  "Black",
+  "Charcoal",
+  "Dark Chocolate",
+  "Forest Green",
+  "Heliconia",
+  "Light Blue",
+  "Light Pink",
+  "Maroon",
+  "Military Green",
+  "Mint Green",
+  "Navy",
+  "Orchid",
+  "Purple",
+  "Sand",
+  "Sport Grey",
+  "White"
+ ],
+ "photo": [
+  1200,
+  1200
+ ],
+ "box": [
+  421,
+  392,
+  762,
+  613
+ ],
+ "frac": [
+  0.35083333333333333,
+  0.32666666666666666,
+  0.2841666666666667,
+  0.18416666666666667
+ ]
+}
