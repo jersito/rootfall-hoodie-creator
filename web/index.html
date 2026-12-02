@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rootfall Banner Hoodie</title>
+<title>Rootfall Icon Hoodie</title>
 <style>
   :root { --bg: #f6efe2; --card: #fffaf1; --ink: #3b2f25; --muted: #8a7764; --edge: #e2d4bd; --accent: #4f8f7e; }
   * { box-sizing: border-box; }
@@ -24,8 +24,6 @@
   button.tile canvas { width: 100%; height: 100%; }
   .sw { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--edge); cursor: pointer; }
   .on { box-shadow: 0 0 0 3px var(--accent) !important; border-color: var(--accent) !important; }
-  button.shape { width: 64px; height: auto; aspect-ratio: 1 / 2; padding: 6px; }
-  button.shape canvas { object-fit: contain; }
   #sizes { display: grid; grid-template-columns: repeat(6, 1fr); }
   .size { min-width: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--edge); background: #fff; font-weight: bold; cursor: pointer; }
   .buy { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -37,17 +35,15 @@
 </head>
 <body>
 <header>
-  <h1>Make your clan banner hoodie</h1>
-  <p>Pick a banner like you do in game. It gets printed on the front of your hoodie.</p>
+  <h1>Make your Rootfall icon hoodie</h1>
+  <p>Your hoodie is the banner. Pick its colour, then the icon that goes on the front.</p>
 </header>
 <main>
   <div class="stage" id="stage"><img id="photo" alt="Hoodie"><canvas id="print"></canvas></div>
   <div class="panel">
-    <h2>Banner shape</h2><div class="row" id="shapes"></div>
-    <h2>Icon</h2><div class="icons" id="icons"></div><div class="label" id="iconName"></div>
     <h2>Banner colour</h2><div class="row" id="bgs"></div><div class="label" id="bgName"></div>
+    <h2>Icon</h2><div class="icons" id="icons"></div><div class="label" id="iconName"></div>
     <h2>Icon colour</h2><div class="row" id="fgs"></div><div class="label" id="fgName"></div>
-    <h2>Hoodie colour</h2><div class="row" id="hoodies"></div><div class="label" id="hoodieName"></div>
     <h2>Size</h2><div class="row" id="sizes"></div>
     <div class="buy"><div class="price" id="price"></div><button class="cta" id="buy">Buy hoodie</button></div>
     <div class="label" id="note"></div>
@@ -55,16 +51,20 @@
 </main>
 <script>
 const SIZES = [["S", 44.99], ["M", 44.99], ["L", 44.99], ["XL", 44.99], ["2XL", 49.99], ["3XL", 49.99]];
-const HOODIE = {"Black": "#1d1d1f", "Charcoal": "#4a4a4c", "Dark Chocolate": "#3e2b23", "Forest Green": "#26402e", "Heliconia": "#d9407f",
-  "Light Blue": "#a9c6de", "Light Pink": "#efc4d0", "Maroon": "#5a1f2a", "Military Green": "#5c6044", "Mint Green": "#bfe3cc", "Navy": "#1f2537",
-  "Orchid": "#c7a6cf", "Purple": "#4a2f6e", "Sand": "#d8c7a6", "Sport Grey": "#a3a3a3", "White": "#f6f6f4"};
+const HOODIE_FOR = {"Crimson": "Cherry Red", "Rose": "Azalea", "Orange": "Safety Orange", "Gold": "Gold", "Leaf Green": "Irish Green",
+  "Teal": "Antique Sapphire", "Sky Blue": "Carolina Blue", "Deep Blue": "Royal", "Plum": "Purple", "Bark Brown": "Dark Chocolate",
+  "Cream": "Sand", "Soot": "Dark Heather", "Coral": "Orange", "Peach": "Old Gold", "Lemon": "Gold", "Moss": "Military Green",
+  "Mint": "Mint Green", "Sea Green": "Irish Green", "Slate": "Indigo Blue", "Lavender": "Orchid", "Magenta": "Heliconia",
+  "Wine": "Garnet", "Tan": "Old Gold", "Ash Grey": "Sport Grey", "Pure White": "White", "Jet Black": "Black"};
 const CHECKOUT = window.CHECKOUT || null;
-const ICON_Y = 0.42, ICON_SIZE = 0.62;
+const FILL = 0.85;
 const $ = id => document.getElementById(id);
 const imgs = {};
 const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
 const rgb = d => `rgb(${d.rgb.join(",")})`;
-let D, AREA, look = { shape: 1, icon: 1, bg: 1, fg: 11 }, hoodie = "Black", size = "M";
+let D, AREA, look = { bg: 26, icon: 1, fg: 11 }, size = "M";
+const dye = n => D.dyes.find(d => d.n === n);
+const hoodieOf = l => HOODIE_FOR[dye(l.bg).name];
 
 function tinted(img, colour, w, h) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -74,44 +74,61 @@ function tinted(img, colour, w, h) {
   return c;
 }
 
-async function drawBanner(canvas, l, height) {
-  const w = Math.round(height / 2), h = height;
-  canvas.width = w; canvas.height = h;
-  const g = canvas.getContext("2d");
-  const shape = D.shapes.find(s => s.n === l.shape), icon = D.icons.find(i => i.n === l.icon);
-  const [sImg, iImg] = await Promise.all([load(`art/shape_${shape.id}.png`), load(`art/icon_${icon.id}.png`)]);
-  g.clearRect(0, 0, w, h);
-  g.drawImage(tinted(sImg, rgb(D.dyes.find(d => d.n === l.bg)), w, h), 0, 0);
-  const side = Math.round(w * ICON_SIZE), mark = tinted(iImg, rgb(D.dyes.find(d => d.n === l.fg)), side, side);
-  g.globalCompositeOperation = "source-atop";
-  g.drawImage(mark, w / 2 - side / 2, h * ICON_Y - side / 2);
-  g.globalCompositeOperation = "source-over";
+async function drawIcon(canvas, l, side) {
+  canvas.width = canvas.height = side;
+  const icon = D.icons.find(i => i.n === l.icon), img = await load(`art/icon_${icon.id}.png`);
+  const g = canvas.getContext("2d"); g.clearRect(0, 0, side, side);
+  g.drawImage(tinted(img, rgb(D.dyes.find(d => d.n === l.fg)), side, side), 0, 0);
 }
 
-function encode(l) { return l.shape + l.icon * 4 + l.bg * 1024 + l.fg * 262144; }
+function code(l) { return `${l.icon}-${l.fg}`; }
+function design() { return { icon: D.icons.find(i => i.n === look.icon).name, icon_colour: dye(look.fg).name, banner_colour: dye(look.bg).name, hoodie: hoodieOf(look), size, code: code(look) }; }
+
+const A = { url: window.EVENTS_URL || null, sid: null, t0: Date.now(), picks: 0, step: "view", kinds: new Set() };
+try { A.sid = sessionStorage.hsid || (sessionStorage.hsid = Math.random().toString(36).slice(2, 12)); } catch { A.sid = Math.random().toString(36).slice(2, 12); }
+function track(name, props = {}) {
+  const ev = { e: name, sid: A.sid, t: Math.round((Date.now() - A.t0) / 1000), ...props };
+  if (!A.url) return console.debug("event", ev);
+  const body = JSON.stringify(ev);
+  if (!(navigator.sendBeacon && navigator.sendBeacon(A.url, body))) fetch(A.url, { method: "POST", body, keepalive: true }).catch(() => {});
+}
+function pageView() {
+  const q = new URLSearchParams(location.search), utm = {};
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) if (q.get(k)) utm[k] = q.get(k).slice(0, 60);
+  let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch {}
+  const w = innerWidth, touch = matchMedia("(pointer: coarse)").matches;
+  track("page_view", { ref, ...utm, device: touch ? (w < 760 ? "phone" : "tablet") : "desktop", width: w });
+  addEventListener("pagehide", () => track("leave", { seconds: Math.round((Date.now() - A.t0) / 1000), picks: A.picks, last_step: A.step, tried: [...A.kinds].join(",") }), { once: true });
+}
+function picked(k, v) {
+  A.picks++; A.kinds.add(k); if (A.step !== "buy") A.step = k;
+  const name = k === "size" ? v : k === "icon" ? D.icons.find(i => i.n === v).name : dye(v).name;
+  track("pick", { what: { bg: "banner_colour", fg: "icon_colour", icon: "icon", size: "size" }[k], value: name, n: A.picks, ...(k === "bg" ? { hoodie: hoodieOf(look) } : {}) });
+}
 
 async function render() {
+  const hoodie = hoodieOf(look);
   $("photo").src = `hoodies/${hoodie.toLowerCase().replace(/ /g, "_")}.jpg`;
   await new Promise(r => $("photo").complete ? r() : ($("photo").onload = r));
   const k = $("photo").clientWidth / AREA.photo[0], [x0, y0, x1, y1] = AREA.box;
-  const c = $("print"), height = Math.round((y1 - y0) * k);
-  await drawBanner(c, look, height * 2);
-  c.style.height = height + "px"; c.style.width = height / 2 + "px";
-  c.style.left = ((x0 + x1) / 2 * k - height / 4) + "px"; c.style.top = (y0 * k) + "px";
+  const c = $("print"), side = Math.round((y1 - y0) * k * FILL);
+  await drawIcon(c, look, side * 2);
+  c.style.width = c.style.height = side + "px";
+  c.style.left = ((x0 + x1) / 2 * k - side / 2) + "px"; c.style.top = ((y0 + y1) / 2 * k - side / 2) + "px";
   for (const el of document.querySelectorAll("[data-k]")) el.classList.toggle("on", String(pick(el.dataset.k)) === el.dataset.v);
   $("iconName").textContent = D.icons.find(i => i.n === look.icon).name;
-  $("bgName").textContent = D.dyes.find(d => d.n === look.bg).name;
   $("fgName").textContent = D.dyes.find(d => d.n === look.fg).name;
-  $("hoodieName").textContent = hoodie;
-  $("price").textContent = "$" + SIZES.find(s => s[0] === size)[1].toFixed(2);
+  $("bgName").textContent = `${dye(look.bg).name}, on ${/^[AEIOU]/.test(hoodie) ? "an" : "a"} ${hoodie} hoodie`;
   for (const b of $("fgs").children) b.style.opacity = b.dataset.v === String(look.bg) ? 0.25 : 1;
   for (const b of $("bgs").children) b.style.opacity = b.dataset.v === String(look.fg) ? 0.25 : 1;
+  $("price").textContent = "$" + SIZES.find(s => s[0] === size)[1].toFixed(2);
 }
 
-function pick(k) { return k === "hoodie" ? hoodie : k === "size" ? size : look[k]; }
-function set(k, v) {
-  if (k === "hoodie") hoodie = v; else if (k === "size") size = v;
+function pick(k) { return k === "size" ? size : look[k]; }
+function set(k, v, quiet) {
+  if (k === "size") size = v;
   else { v = Number(v); if ((k === "bg" && v === look.fg) || (k === "fg" && v === look.bg)) [look.bg, look.fg] = [look.fg, look.bg]; else look[k] = v; }
+  if (!quiet) picked(k, v);
   render();
 }
 function button(parent, k, v, cls, title) {
@@ -121,24 +138,25 @@ function button(parent, k, v, cls, title) {
 
 async function main() {
   [D, AREA] = await Promise.all([fetch("banner.json").then(r => r.json()), fetch("hoodies/area.json").then(r => r.json())]);
-  for (const s of D.shapes) {
-    const b = button($("shapes"), "shape", s.n, "tile shape", s.name), c = document.createElement("canvas"); b.appendChild(c);
-    load(`art/shape_${s.id}.png`).then(i => { const t = tinted(i, "#6b5a49", 60, 120); c.width = 60; c.height = 120; c.getContext("2d").drawImage(t, 0, 0); });
-  }
   for (const i of D.icons) {
     const b = button($("icons"), "icon", i.n, "tile", i.name), c = document.createElement("canvas"); b.appendChild(c);
     load(`art/icon_${i.id}.png`).then(im => { c.width = c.height = 96; c.getContext("2d").drawImage(tinted(im, "#5a4a3c", 96, 96), 0, 0); });
   }
-  for (const d of D.dyes) for (const k of ["bg", "fg"]) button($(k + "s"), k, d.n, "sw", d.name).style.background = rgb(d);
-  for (const [name, hex] of Object.entries(HOODIE)) button($("hoodies"), "hoodie", name, "sw", name).style.background = hex;
+  for (const d of D.dyes) {
+    button($("bgs"), "bg", d.n, "sw", `${d.name} (${HOODIE_FOR[d.name]} hoodie)`).style.background = AREA.colours[HOODIE_FOR[d.name]];
+    button($("fgs"), "fg", d.n, "sw", d.name).style.background = rgb(d);
+  }
   for (const [s] of SIZES) button($("sizes"), "size", s, "size", s).textContent = s;
   $("buy").onclick = () => {
-    const props = btoa(JSON.stringify({ "Banner": String(encode(look)) })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    if (!CHECKOUT) { $("note").textContent = `Preview only. Checkout is not connected yet (banner code ${encode(look)}).`; return; }
-    location.href = `${CHECKOUT.store}/cart/${CHECKOUT.variants[hoodie + " / " + size]}:1?properties=${props}`;
+    track("buy_click", { ...design(), price: SIZES.find(s => s[0] === size)[1], checkout: !!CHECKOUT });
+    A.step = "buy";
+    const props = btoa(JSON.stringify({ "Icon": D.icons.find(i => i.n === look.icon).name, "Icon colour": dye(look.fg).name, "Banner colour": dye(look.bg).name, "Code": code(look) })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    if (!CHECKOUT) { $("note").textContent = `Preview only. Checkout is not connected yet (design code ${code(look)}).`; return; }
+    location.href = `${CHECKOUT.store}/cart/${CHECKOUT.variants[hoodieOf(look) + " / " + size]}:1?properties=${props}`;
   };
   window.addEventListener("resize", render);
   render();
+  pageView();
 }
 main();
 </script>
