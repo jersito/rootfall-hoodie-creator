@@ -122,6 +122,8 @@
   .play:hover { background: #2c55c4; }
 
   .help { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .help > * { min-width: 0; }
+  .price-line { margin: 12px 0 0; font-size: 16px; }
   .box { background: var(--card); border: 2px solid var(--edge); border-radius: 18px; padding: 20px; }
   .box h3 { margin: 0 0 12px; font-size: 20px; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -269,9 +271,9 @@
       <tbody>
         <tr><td>Width (in)</td><td>20</td><td>22</td><td>24</td><td>26</td><td>28</td><td>30</td></tr>
         <tr><td>Length (in)</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td></tr>
-        <tr><td>Price</td><td>$44.99</td><td>$44.99</td><td>$44.99</td><td>$44.99</td><td>$49.99</td><td>$49.99</td></tr>
       </tbody>
     </table>
+    <p class="price-line">S to XL <b>$44.99</b>, 2XL and 3XL <b>$49.99</b></p>
     <p class="note">Gildan 18500 heavy blend unisex hoodie, 50% cotton and 50% polyester. Width is measured flat across the chest, length from the top of the shoulder to the hem. It fits relaxed, so go one size down for a closer fit. A back icon and each sleeve design add $7.99.</p>
   </div>
   <div class="box">
